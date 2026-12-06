@@ -97,6 +97,7 @@ end
 
 local function switchMode(newMode)
   prefs.selectedMode = newMode
+  prefs.selectedModeBase = cfg.defaultMode or "snap"
   shared.savePrefs(prefs)
   state.camMode = newMode
   shared.publishState(state)
@@ -725,6 +726,14 @@ function onOpen()
 end
 
 function onConfigChanged()
+  local oldDefault = cfg.defaultMode
+  cfg = shared.readConfig()
+  if cfg.defaultMode ~= oldDefault then
+    prefs = shared.loadPrefs()
+    prefs.selectedMode = ""
+    prefs.selectedModeBase = ""
+    shared.savePrefs(prefs)
+  end
   syncFromDisk()
 end
 

@@ -56,6 +56,7 @@ function M.loadPrefs()
     customSnapMessage = "",
     virtualBgPath = "",
     selectedMode = "",
+    selectedModeBase = "",
   }
   local path = prefsPath()
   if not path or noctalia.readFile == nil then
@@ -74,6 +75,7 @@ function M.loadPrefs()
     customSnapMessage = type(parsed.customSnapMessage) == "string" and parsed.customSnapMessage or "",
     virtualBgPath = type(parsed.virtualBgPath) == "string" and parsed.virtualBgPath or "",
     selectedMode = type(parsed.selectedMode) == "string" and parsed.selectedMode or "",
+    selectedModeBase = type(parsed.selectedModeBase) == "string" and parsed.selectedModeBase or "",
   }
 end
 
@@ -107,7 +109,9 @@ function M.isVanishedPhase(phase)
 end
 
 function M.readState(cfg, prefs, startingUp)
-  local savedMode = (prefs.selectedMode ~= "" and prefs.selectedMode) or cfg.defaultMode or "snap"
+  local baseMode = cfg.defaultMode or "snap"
+  local useOverride = prefs.selectedMode ~= "" and prefs.selectedModeBase == baseMode
+  local savedMode = useOverride and prefs.selectedMode or baseMode
   local savedSnap = (prefs.customSnapMessage ~= "" and prefs.customSnapMessage) or "BRB..."
   local state = {
     camRunning = false,

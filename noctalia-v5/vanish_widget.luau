@@ -184,7 +184,14 @@ function onRightClick()
 end
 
 function onConfigChanged()
+  local oldDefault = cfg.defaultMode
   cfg = shared.readConfig()
+  if cfg.defaultMode ~= oldDefault then
+    prefs = shared.loadPrefs()
+    prefs.selectedMode = ""
+    prefs.selectedModeBase = ""
+    shared.savePrefs(prefs)
+  end
   refresh()
 end
 
@@ -213,6 +220,7 @@ function onIpc(event, payload)
     end
   elseif event == "mode" and type(payload) == "string" and payload ~= "" then
     prefs.selectedMode = payload
+    prefs.selectedModeBase = cfg.defaultMode or "snap"
     shared.savePrefs(prefs)
     if state.camRunning then
       shared.runCli(cfg, { "mode", payload }, refresh)

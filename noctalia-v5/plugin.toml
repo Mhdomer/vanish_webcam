@@ -4,9 +4,9 @@ version      = "2.0.0"
 plugin_api   = 43
 author       = "Mohamed Makhlouf (Mhdomer)"
 license      = "MIT"
-dependencies = []
+dependencies = ["vanish-cam", "zenity"]
 icon         = "video-off"
-description  = "Live virtual webcam controller for VanishCam (Snap Void, Naruto, Particles, Itachi, Goku) with editable particle excuse text, freeze frame, ghost echo, virtual backgrounds, and live mode hot-swap."
+description  = "Virtual webcam studio for VanishCam with live mode hot-swap, freeze, blur, mirror, Snap excuses, and virtual BGs."
 tags         = ["bar", "panel", "media", "privacy"]
 
 [[setting]]
@@ -67,6 +67,7 @@ height          = "content"
 max_height      = 860
 placement       = "attached"
 open_near_click = true
+keyboard_focus  = "on_demand"
 
 [[panel]]
 id              = "menu"
