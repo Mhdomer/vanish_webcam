@@ -558,7 +558,9 @@ render = function()
       text = exc,
       fill = isSelected and "primary/0.25" or "surface",
       color = isSelected and "primary" or "on_surface",
+      fontSize = 10,
       fontWeight = isSelected and "bold" or "medium",
+      paddingH = 6,
       flexGrow = 1,
       onClick = function()
         setExcuse(exc)
@@ -575,7 +577,9 @@ render = function()
     text = "Cycle Next (T)",
     fill = "surface",
     color = "secondary",
+    fontSize = 10,
     fontWeight = "medium",
+    paddingH = 6,
     flexGrow = 1,
     onClick = function()
       if running then
@@ -639,9 +643,10 @@ render = function()
       text = preset.label,
       fill = active and "primary" or "surface",
       color = active and "on_primary" or "on_surface",
+      fontSize = 10,
       fontWeight = active and "bold" or "medium",
-      paddingH = 8,
-      flexGrow = 1,
+      paddingH = 6,
+      flexGrow = (preset.id == "") and 1.35 or 1,
       onClick = function()
         setVirtualBg(preset.id)
       end,
@@ -653,8 +658,9 @@ render = function()
     text = "Browse",
     fill = isCustomPath and "secondary" or "surface",
     color = isCustomPath and "on_secondary" or "on_surface",
+    fontSize = 10,
     fontWeight = isCustomPath and "bold" or "medium",
-    paddingH = 10,
+    paddingH = 8,
     onClick = browseVirtualBg,
   }))
 
