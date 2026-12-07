@@ -43,19 +43,19 @@ noctalia msg panel-toggle mhdomer/vanish-cam:menu
 
 ## IPC
 
-Send commands to the `vanish-cam` bar widget entry:
+Send commands to the focused `vanish-cam` bar widget instance (use `focused` instead of `all` on multi-monitor setups so toggles fire once):
 
 ```sh
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all toggle
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all action
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all freeze
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all blur
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all mirror
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all echo
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all pause
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all preview
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all mode goku
-noctalia msg plugin mhdomer/vanish-cam:vanish-cam all bg studio-dark
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused toggle
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused action
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused freeze
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused blur
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused mirror
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused echo
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused pause
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused preview
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused mode goku
+noctalia msg plugin mhdomer/vanish-cam:vanish-cam focused bg studio-dark
 ```
 
 ## Notes

@@ -196,6 +196,8 @@ function onConfigChanged()
 end
 
 function onIpc(event, payload)
+  refresh()
+
   if event == "toggle" then
     togglePower()
   elseif event == "action" then
